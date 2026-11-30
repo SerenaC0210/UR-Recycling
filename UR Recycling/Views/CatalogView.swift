@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct MaterialsView: View {
+struct CatalogView: View {
     @Environment(\.dismiss) private var dismiss
     
     let onSelect: (RecyclingMaterial) -> Void
@@ -72,7 +72,7 @@ struct MaterialsView: View {
 }
 
 #Preview {
-    MaterialsView(onSelect: { material in
+    CatalogView(onSelect: { material in
         print(material.name)
     })
 }

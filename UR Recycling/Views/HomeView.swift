@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct CatalogView: View {
+struct HomeView: View {
 
     @State private var searchText = ""
     @Binding var navigationPath: NavigationPath
@@ -75,7 +75,7 @@ struct CatalogView: View {
 
             .navigationDestination(for: String.self) { route in
                 if route == "allMaterials" {
-                    MaterialsView { material in
+                    CatalogView { material in
                         openMaterial(material)
                     }
                 }
@@ -131,19 +131,6 @@ struct CatalogView: View {
                     design: .rounded
                 ))
                 .foregroundStyle(Color.appGreen)
-
-                Spacer()
-
-                NavigationLink(value: "allMaterials") {
-                    Text("View All")
-                        .font(.system(
-                            size: 14,
-                            weight: .medium,
-                            design: .rounded
-                        ))
-                        .underline()
-                        .foregroundStyle(Color.appDarkGreen)
-                }
             }
 
             if filteredMaterials.isEmpty {
@@ -216,5 +203,5 @@ struct CatalogView: View {
 }
 
 #Preview {
-    CatalogView(navigationPath: .constant(NavigationPath()))
+    HomeView(navigationPath: .constant(NavigationPath()))
 }
