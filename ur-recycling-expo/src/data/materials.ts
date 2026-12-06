@@ -22,7 +22,7 @@ export const recyclingMaterials: RecyclingMaterial[] = [
     id: 'plastic',
     name: 'Plastic',
     description:
-      'Commonly used for water bottles, food containers, and packaging. Recycling rules vary by plastic type.',
+      'Commonly found in water bottles from campus vending machines, beverage containers from campus dining locations, and toiletries used in residence halls.',
     imageName: 'plastic-image',
     iconName: 'water-outline',
     commonItems: [
@@ -36,19 +36,19 @@ export const recyclingMaterials: RecyclingMaterial[] = [
     disposalSteps: [
       'Check whether the plastic type is accepted.',
       'Empty and rinse the container.',
-      'Follow local guidelines for caps and lids.',
-      'Place accepted plastics in the recycling bin.',
+      'Remove straws and other non-recyclable items.',
+      'Place accepted plastics in a campus Containers recycling bin.',
     ],
     binType: 'Recycling',
     binDescription:
-      'Place accepted plastic containers in the designated recycling bin.',
+      'Use the Containers recycling bins located throughout River Campus, including residence halls and academic buildings.',
     binImageName: 'recycling_bin',
   },
   {
     id: 'aluminum',
     name: 'Aluminum',
     description:
-      'A lightweight metal commonly found in beverage cans, food containers, and foil.',
+      'A lightweight metal commonly found in beverage cans, food containers, and foil. Commonly found in soda and energy drink cans from campus vending machines, dining locations, and Hillside Market.',
     imageName: 'aluminum-image',
     iconName: 'ellipse-outline',
     commonItems: [
@@ -59,8 +59,8 @@ export const recyclingMaterials: RecyclingMaterial[] = [
     disposalSteps: [
       'Empty all remaining liquids or food.',
       'Rinse off any residue.',
-      'Check whether foil and trays are accepted.',
-      'Place accepted items in the recycling bin.',
+      'Make sure aluminum foil is clean before recycling.',
+      'Place accepted items in a campus Containers recycling bin.',
     ],
     binType: 'Recycling',
     binDescription: 'Recycle accepted, clean aluminum items.',
@@ -92,7 +92,7 @@ export const recyclingMaterials: RecyclingMaterial[] = [
     id: 'glass',
     name: 'Glass',
     description:
-      'Commonly used for beverage bottles and food jars. Recycling depends on local guidelines.',
+      'Commonly used for beverage bottles and food jars.',
     imageName: 'glass-image',
     iconName: 'wine-outline',
     commonItems: [
@@ -100,10 +100,9 @@ export const recyclingMaterials: RecyclingMaterial[] = [
       { name: 'Food Jars', imageName: 'food-jars', iconName: 'ellipse-outline' },
     ],
     disposalSteps: [
-      'Check whether glass containers are accepted.',
       'Empty and rinse the container.',
-      'Follow local guidelines for lids.',
-      'Place accepted glass in the designated collection bin.',
+      'Keep laboratory glassware and broken glass separate.',
+      'Place accepted glass in the designated recycling bin.',
     ],
     binType: 'Recycling',
     binDescription:
@@ -151,7 +150,6 @@ export const recyclingMaterials: RecyclingMaterial[] = [
     disposalSteps: [
       'Empty the container.',
       'Rinse away food residue.',
-      'Follow local guidelines for metal lids.',
       'Place accepted metal cans in the recycling bin.',
     ],
     binType: 'Recycling',
