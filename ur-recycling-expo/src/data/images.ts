@@ -30,6 +30,12 @@ const images: Record<string, number> = {
   'paper-bags': require('../../assets/materials/paper-bags.jpeg'),
   'soup-cans': require('../../assets/materials/soup-cans.jpg'),
   'coffee-tins': require('../../assets/materials/coffee-tins.jpeg'),
+  'ink-image': require('../../assets/materials/ink-cartridge.jpg'),
+  'battery-image': require('../../assets/materials/lithium-batteries.jpeg'),
+  'lithium-cell-battery': require('../../assets/materials/lithium-cell-battery.jpeg'),
+  'yellow-bin': require('../../assets/bins/yellow-bin.jpg'),
+  'green-bin': require('../../assets/bins/green-bin.webp'),
+  'blue-bin': require('../../assets/bins/blue-bin.webp'),
 };
 
 export function getImage(name: string): number | undefined {

@@ -36,13 +36,13 @@ export const recyclingMaterials: RecyclingMaterial[] = [
     disposalSteps: [
       'Check whether the plastic type is accepted.',
       'Empty and rinse the container.',
-      'Remove straws and other non-recyclable items.',
+      'Remove straws and other non-recyclable items, and reattach caps.',
       'Place accepted plastics in a campus Containers recycling bin.',
     ],
     binType: 'Recycling',
     binDescription:
-      'Use the Containers recycling bins located throughout River Campus, including residence halls and academic buildings.',
-    binImageName: 'recycling_bin',
+      'Use the blue recycling bins located throughout River Campus, including residence halls and academic buildings.',
+    binImageName: 'blue-bin',
   },
   {
     id: 'aluminum',
@@ -63,8 +63,8 @@ export const recyclingMaterials: RecyclingMaterial[] = [
       'Place accepted items in a campus Containers recycling bin.',
     ],
     binType: 'Recycling',
-    binDescription: 'Recycle accepted, clean aluminum items.',
-    binImageName: 'recycling_bin',
+    binDescription: 'Recycle accepted, clean aluminum items in the blue recycling bins.',
+    binImageName: 'blue-bin',
   },
   {
     id: 'cardboard',
@@ -85,8 +85,8 @@ export const recyclingMaterials: RecyclingMaterial[] = [
     ],
     binType: 'Recycling',
     binDescription:
-      'Place flattened, clean cardboard in the designated collection bin.',
-    binImageName: 'recycling_bin',
+      'Place flattened, clean cardboard in the green recycling bin.',
+    binImageName: 'green-bin',
   },
   {
     id: 'glass',
@@ -106,8 +106,8 @@ export const recyclingMaterials: RecyclingMaterial[] = [
     ],
     binType: 'Recycling',
     binDescription:
-      'Recycle accepted glass bottles and jars. Broken glass may require separate disposal.',
-    binImageName: 'recycling_bin',
+      'Carefully place accepted glass bottles and jars in the yellow bins.',
+    binImageName: 'yellow-bin',
   },
   {
     id: 'paper',
@@ -130,8 +130,8 @@ export const recyclingMaterials: RecyclingMaterial[] = [
     ],
     binType: 'Recycling',
     binDescription:
-      'Place clean, dry, accepted paper products in the designated recycling bin.',
-    binImageName: 'recycling_bin',
+      'Place clean, dry, accepted paper products in the green recycling bin.',
+    binImageName: 'green-bin',
   },
   {
     id: 'steel',
@@ -154,8 +154,56 @@ export const recyclingMaterials: RecyclingMaterial[] = [
     ],
     binType: 'Recycling',
     binDescription:
-      'Place clean, accepted steel food cans in the recycling bin.',
+      'Place clean, accepted steel food cans in the blue recycling bin.',
+    binImageName: 'blue-bin',
+  },
+  {
+    id: 'ink-cartridges',
+    name: 'Ink Cartridges',
+    description: 'Used ink cartridges from printers and copiers.',
+    imageName: 'ink-image',
+    iconName: 'ellipse-outline',
+    commonItems: [
+      {
+        name: 'Ink Cartridge',
+        imageName: 'ink-image',
+        iconName: 'ellipse-outline',
+      },
+    ],
+    disposalSteps: [
+      'Bring drop off these items at the locations listed: Wilson Commons - Campus Information Center, Campus Mail Center, Any ResLife Office .',
+    ],
+    binType: 'Refer to disposal steps.',
+    binDescription:
+      'This item follows a special recycling program. Please refer to disposal steps.',
     binImageName: 'recycling_bin',
+  },
+  {
+    id: 'batteries',
+    name: 'Batteries',
+    description: 'Rechargable batteries and lithium-ion batteries. Alkaline batteries are not accepted to be recycled at URochester and can be disposed of in the regular trash.',
+    imageName: 'battery-image',
+    iconName: 'ellipse-outline',
+    commonItems: [
+      {
+        name: 'Lithium Batteries',
+        imageName: 'battery-image',
+        iconName: 'ellipse-outline',
+      },
+      {
+        name: 'Lithium Cell Batteries',
+        imageName: 'lithium-cell-battery',
+        iconName: 'ellipse-outline',
+      },
+    ],
+    disposalSteps: [
+      'Alkaline batteries are NOT accepted to be recycled at URochester and can be disposed of in the regular trash.',
+      'Drop off these items at the following locations: Wilson Commons - Campus Information Center, Rush Rhees/Gleason Library near the elevators, Carlson Library 1st floor.'
+    ],
+    binType: 'Refer to disposal steps.',
+    binDescription:
+      'This item follows a special recycling program. Please refer to disposal steps.',
+    binImageName: 'recycling-bin',
   },
 ];
 
