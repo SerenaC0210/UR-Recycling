@@ -139,3 +139,34 @@ def test_unknown_status_cannot_supply_catalog_id():
     assert result.catalog_material_id is None
     assert result.requires_clarification
     assert result.uncertainty_reason
+
+
+def test_special_catalog_ids_are_additive_and_never_classified_as_metal():
+    for item, expected in [
+        ("lithium-ion battery", "batteries"),
+        ("lithium coin cell battery", "batteries"),
+        ("printer ink cartridge", "ink-cartridges"),
+        ("toner cartridge", "ink-cartridges"),
+    ]:
+        result = normalize_model_output(model_payload(
+            item_name=item, primary_material="steel", catalog_material_id="steel",
+        ), "req-1234-abcd")
+        assert result.special_catalog_id == expected
+        assert result.catalog_material_id is None
+
+
+def test_no_special_match_for_multiple_items_or_chargers():
+    for item, status in [("lithium-ion battery", "multiple_objects"), ("battery charger", "unsupported")]:
+        result = normalize_model_output(model_payload(
+            item_name=item, identification_status=status,
+        ), "req-1234-abcd")
+        assert result.special_catalog_id is None
+
+
+def test_recognizable_milk_carton_preserves_identity_without_single_material_claim():
+    result = normalize_model_output(model_payload(
+        item_name="milk carton", primary_material="mixed", catalog_material_id="cardboard",
+        identification_status="identified",
+    ), "req-1234-abcd")
+    assert result.identification_status == "identified"
+    assert result.catalog_material_id is None

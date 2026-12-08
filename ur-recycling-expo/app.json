@@ -6,11 +6,6 @@
     "orientation": "portrait",
     "icon": "./assets/materials/UR-recycling-icon.png",
     "userInterfaceStyle": "light",
-    "splash": {
-      "image": "./assets/materials/UR-recycling-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#E7E2D2"
-    },
     "ios": {
       "supportsTablet": true
     },
@@ -28,7 +23,31 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "expo-image"
+      "expo-image",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/materials/UR-recycling-icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#E7E2D2"
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow UR Recycling to use the camera to scan items.",
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow UR Recycling to choose an item photo.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-font"
     ]
   }
 }

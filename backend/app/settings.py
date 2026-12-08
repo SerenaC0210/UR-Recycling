@@ -7,7 +7,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-DEFAULT_MODEL = "gemini-3.1-flash-lite"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_API_BASE = "https://generativelanguage.googleapis.com/v1beta"
 ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
 

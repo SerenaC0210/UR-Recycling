@@ -34,14 +34,14 @@ export const recyclingMaterials: RecyclingMaterial[] = [
       { name: 'Yogurt Cups', imageName: 'yogurt-cup', iconName: 'cafe-outline' },
     ],
     disposalSteps: [
-      'Check whether the plastic type is accepted.',
+      'Recycle accepted bottles, jars, jugs and tubs. Keep clamshells and prescription bottles out.',
       'Empty and rinse the container.',
       'Remove straws and other non-recyclable items, and reattach caps.',
       'Place accepted plastics in a campus Containers recycling bin.',
     ],
     binType: 'Recycling',
     binDescription:
-      'Use the blue recycling bins located throughout River Campus, including residence halls and academic buildings.',
+      'Use the campus bin labeled Containers. Follow the posted label.',
     binImageName: 'blue-bin',
   },
   {
@@ -63,7 +63,7 @@ export const recyclingMaterials: RecyclingMaterial[] = [
       'Place accepted items in a campus Containers recycling bin.',
     ],
     binType: 'Recycling',
-    binDescription: 'Recycle accepted, clean aluminum items in the blue recycling bins.',
+    binDescription: 'Recycle accepted, clean aluminum items in the bin labeled Containers.',
     binImageName: 'blue-bin',
   },
   {
@@ -80,12 +80,12 @@ export const recyclingMaterials: RecyclingMaterial[] = [
     disposalSteps: [
       'Remove plastic and foam packaging.',
       'Separate heavily soiled cardboard.',
-      'Flatten the cardboard boxes.',
+      'Flatten corrugated cardboard to at most 2 by 4 feet. Leave it unbundled.',
       'Place clean, dry cardboard in the designated bin.',
     ],
     binType: 'Recycling',
     binDescription:
-      'Place flattened, clean cardboard in the green recycling bin.',
+      'Use the bin labeled Paper and Cardboard.',
     binImageName: 'green-bin',
   },
   {
@@ -101,13 +101,14 @@ export const recyclingMaterials: RecyclingMaterial[] = [
     ],
     disposalSteps: [
       'Empty and rinse the container.',
+      'Reattach lids and caps.',
       'Keep laboratory glassware and broken glass separate.',
       'Place accepted glass in the designated recycling bin.',
     ],
     binType: 'Recycling',
     binDescription:
-      'Carefully place accepted glass bottles and jars in the yellow bins.',
-    binImageName: 'yellow-bin',
+      'Place accepted glass food and beverage containers in the bin labeled Containers.',
+    binImageName: 'blue-bin',
   },
   {
     id: 'paper',
@@ -130,7 +131,7 @@ export const recyclingMaterials: RecyclingMaterial[] = [
     ],
     binType: 'Recycling',
     binDescription:
-      'Place clean, dry, accepted paper products in the green recycling bin.',
+      'Use the bin labeled Paper and Cardboard.',
     binImageName: 'green-bin',
   },
   {
@@ -154,7 +155,7 @@ export const recyclingMaterials: RecyclingMaterial[] = [
     ],
     binType: 'Recycling',
     binDescription:
-      'Place clean, accepted steel food cans in the blue recycling bin.',
+      'Use the bin labeled Containers.',
     binImageName: 'blue-bin',
   },
   {
@@ -171,17 +172,18 @@ export const recyclingMaterials: RecyclingMaterial[] = [
       },
     ],
     disposalSteps: [
-      'Bring drop off these items at the locations listed: Wilson Commons - Campus Information Center, Campus Mail Center, Any ResLife Office .',
+      'Drop off at Wilson Commons Campus Information Center, the Campus Mail Center, any ResLife office, or the Medical Center Post Office (G5142).',
+      'Or package the cartridge and mail it to University Mail Services, Box 270001.',
     ],
     binType: 'Refer to disposal steps.',
     binDescription:
       'This item follows a special recycling program. Please refer to disposal steps.',
-    binImageName: 'recycling_bin',
+    binImageName: 'ink-image',
   },
   {
     id: 'batteries',
     name: 'Batteries',
-    description: 'Rechargable batteries and lithium-ion batteries. Alkaline batteries are not accepted to be recycled at URochester and can be disposed of in the regular trash.',
+    description: 'UR collects rechargeable and lithium-ion batteries. Clearly labeled alkaline batteries go in regular trash.',
     imageName: 'battery-image',
     iconName: 'ellipse-outline',
     commonItems: [
@@ -197,13 +199,14 @@ export const recyclingMaterials: RecyclingMaterial[] = [
       },
     ],
     disposalSteps: [
-      'Alkaline batteries are NOT accepted to be recycled at URochester and can be disposed of in the regular trash.',
-      'Drop off these items at the following locations: Wilson Commons - Campus Information Center, Rush Rhees/Gleason Library near the elevators, Carlson Library 1st floor.'
+      'Bring rechargeable and lithium-ion batteries to Wilson Commons Campus Information Center, Rush Rhees/Gleason Library by the elevators, or Carlson Library on the first floor by the printer.',
+      'At the Medical Center, use the Biological Supply Center (G-8633).',
+      'For non-rechargeable lithium, unclear labels or damaged batteries, confirm handling with Environmental Compliance at (585) 275-2056.',
     ],
     binType: 'Refer to disposal steps.',
     binDescription:
       'This item follows a special recycling program. Please refer to disposal steps.',
-    binImageName: 'recycling-bin',
+    binImageName: 'battery-image',
   },
 ];
 

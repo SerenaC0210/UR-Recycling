@@ -103,7 +103,7 @@ class GeminiRESTClient:
             "responseMimeType": "application/json",
             "responseJsonSchema": RESPONSE_SCHEMA,
         }
-        if self.settings.model == DEFAULT_MODEL:
+        if self.settings.model in {DEFAULT_MODEL, "gemini-3.1-flash-lite"}:
             generation_config["thinkingConfig"] = {"thinkingLevel": "MINIMAL"}
 
         body = {

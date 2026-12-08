@@ -17,9 +17,9 @@ import { colors } from '../theme/colors';
 const WELCOME =
   'Ask how to dispose of something on campus. I’ll use University of Rochester recycling rules plus the in-app catalog.';
 
-export function ChatScreen() {
+export function ChatScreen({ initialDraft = '' }: { initialDraft?: string } = {}) {
   const keyboardHeight = useKeyboardHeight();
-  const [draft, setDraft] = useState('');
+  const [draft, setDraft] = useState(initialDraft);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [turns, setTurns] = useState<ChatTurn[]>([]);
@@ -51,6 +51,8 @@ export function ChatScreen() {
       const reply = await askRecyclingChat(nextHistory);
       setTurns([...nextHistory, { role: 'assistant', text: reply }]);
     } catch (err) {
+      setTurns(turns);
+      setDraft((current) => current || text);
       setError(err instanceof Error ? err.message : 'Chat request failed');
     } finally {
       setBusy(false);

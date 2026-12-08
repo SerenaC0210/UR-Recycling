@@ -16,7 +16,7 @@ If dependencies are missing, run `& .\backend\.venv\Scripts\python.exe -m pip in
 
 ### Configure your existing Gemini key
 
-The default is `gemini-3.1-flash-lite`, which supports image input and structured text output. Google lists standard image input and text output on the free tier. Check the project linked to your key for its tier and quota before sending photos. Set `GEMINI_MODEL` to override the default with another model that supports both image input and structured output. [Google model documentation](https://aistudio.google.com/docs/models/gemini-3.1-flash-lite) · [Pricing](https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite) · [Project rate limits](https://aistudio.google.com/rate-limit)
+The default is `gemini-3.5-flash-lite`, which supports image input and structured text output. Google lists standard image input and text output on the free tier. Check the project linked to your key for its tier and quota before sending photos. Set `GEMINI_MODEL` to override the default with another model that supports both image input and structured output. [Google model documentation](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite) · [Pricing](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite) · [Project rate limits](https://aistudio.google.com/rate-limit)
 
 For a local session, enter the key at the hidden prompt. This keeps it out of PowerShell history and off disk. The server inherits it from this PowerShell session.
 
@@ -40,6 +40,8 @@ Start the server in the same PowerShell window.
 ```
 
 After stopping the server with Ctrl+C, remove the session key with `Remove-Item Env:GEMINI_API_KEY -ErrorAction SilentlyContinue`. Restart the server after changing the model or key.
+
+If `/health` succeeds while `/scan` returns `upstream_unavailable`, the health check only confirms local configuration. During a Gemini 3.1 Flash-Lite capacity incident, `gemini-3.5-flash-lite` worked with the same recognition request and API key. To use it, set `GEMINI_MODEL=gemini-3.5-flash-lite` in `backend/.env`, clear any older PowerShell model override with `Remove-Item Env:GEMINI_MODEL -ErrorAction SilentlyContinue`, and restart Uvicorn. Confirm the model in `/health` and upload a test image to `/scan`. [Gemini pricing and free-tier availability](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite)
 
 ### Test with a real image
 

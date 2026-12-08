@@ -20,8 +20,7 @@ CatalogMaterialID = Literal["plastic", "aluminum", "cardboard", "glass", "paper"
 CATALOG_MATERIAL_IDS = get_args(CatalogMaterialID)
 
 POLICY_NOTE = (
-    "University of Rochester recycling rules are not verified by this scanner. "
-    "Catalog steps in the app are general notes, not a campus policy decision."
+    "Image recognition describes the item. The app applies campus disposal policy separately."
 )
 
 CONTAMINATION_NOTES = {
@@ -52,6 +51,7 @@ class ScanResponse(BaseModel):
     primary_material: str
     additional_materials: list[str] = Field(default_factory=list)
     catalog_material_id: CatalogMaterialID | None = None
+    special_catalog_id: Literal["batteries", "ink-cartridges"] | None = None
     identification_status: IdentificationStatus
     contamination_status: ContaminationStatus
     contamination_note: str
@@ -123,11 +123,23 @@ def normalize_model_output(payload: object, request_id: str) -> ScanResponse:
 
     raw_id = _clip(payload.get("catalog_material_id"), 40).lower()
     catalog_id = raw_id if raw_id in CATALOG_MATERIAL_IDS else None
+    special_id = None
+    if status not in ("unknown", "multiple_objects"):
+        if re.search(r"\b(?:batter(?:y|ies)(?: packs?)?|power banks?)$", item_name, re.I):
+            special_id = "batteries"
+        elif re.search(r"\b(?:inkjet|ink|toner|printer) cartridges?\b", item_name, re.I):
+            special_id = "ink-cartridges"
 
     mixed = bool(re.search(r"\b(mixed|composite|multi[- ]?material)\b", primary, re.I))
+    recognized_composite = mixed and bool(re.fullmatch(
+        r"(?:gable[- ]top )?(?:milk|juice) cartons?|(?:juice|drink|soup) boxes?|"
+        r"gable[- ]top cartons?|paper (?:coffee|beverage|drink|hot|cold) cups?",
+        item_name,
+        re.I,
+    ))
     if mixed:
         catalog_id = None
-        if status in {"identified", "needs_clarification"}:
+        if not recognized_composite and status in {"identified", "needs_clarification"}:
             status = "needs_clarification"
             reason = reason or "The photo suggests more than one material in the item."
 
@@ -146,7 +158,7 @@ def normalize_model_output(payload: object, request_id: str) -> ScanResponse:
             catalog_id = None
         elif not catalog_id:
             catalog_id = inferred
-        if not catalog_id or item_name == "Unknown item" or primary == "Unknown":
+        if (not catalog_id and not recognized_composite) or item_name == "Unknown item" or primary == "Unknown":
             status = "needs_clarification"
             catalog_id = None
 
@@ -180,7 +192,8 @@ def normalize_model_output(payload: object, request_id: str) -> ScanResponse:
         item_name=item_name,
         primary_material=primary,
         additional_materials=additional,
-        catalog_material_id=catalog_id,
+        catalog_material_id=None if special_id else catalog_id,
+        special_catalog_id=special_id,
         identification_status=status,
         contamination_status=contamination,
         contamination_note=CONTAMINATION_NOTES[contamination],

@@ -59,7 +59,8 @@ def test_scan_success_and_request_id_echo():
     assert body["catalog_material_id"] == "plastic"
     assert body["source"] == "gemini"
     assert analyzer.calls == 1
-    assert body["policy_note"].startswith("University of Rochester recycling rules are not verified")
+    assert body["special_catalog_id"] is None
+    assert "campus disposal policy separately" in body["policy_note"]
 
 
 def test_scan_resizes_before_analysis():
