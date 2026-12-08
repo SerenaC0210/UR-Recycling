@@ -9,12 +9,13 @@ import { StyleSheet, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { AppTab, NavBar } from './src/components/NavBar';
 import { useKeyboardHeight } from './src/hooks/useKeyboardHeight';
+import { openScannerCatalog } from './src/navigation/scannerCatalog';
 import { CatalogStackParamList } from './src/navigation/types';
 import { CatalogScreen } from './src/screens/CatalogScreen';
 import { HomeScreen } from './src/screens/HomeScreen';
 import { MaterialDetailScreen } from './src/screens/MaterialDetailScreen';
 import { ChatScreen } from './src/screens/ChatScreen';
-import { PlaceholderScreen } from './src/screens/PlaceholderScreen';
+import { ScannerScreen } from './src/screens/ScannerScreen';
 import { SplashScreen } from './src/screens/SplashScreen';
 import { colors } from './src/theme/colors';
 
@@ -26,6 +27,9 @@ const stackTabs: AppTab[] = ['home', 'catalog'];
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [selectedTab, setSelectedTab] = useState<AppTab>('home');
+  const [scannerConsent, setScannerConsent] = useState(false);
+  const [scannerAuto, setScannerAuto] = useState(true);
+  const [chatDraft, setChatDraft] = useState('');
   const keyboardHeight = useKeyboardHeight();
   const keyboardOpen = keyboardHeight > 0;
 
@@ -44,6 +48,7 @@ export default function App() {
   };
 
   const onSelectTab = (tab: AppTab) => {
+    if (tab === 'chat' && selectedTab !== 'chat') setChatDraft('');
     setSelectedTab(tab);
     if (!catalogRef.isReady()) return;
     if (tab === 'home') catalogRef.navigate('Home');
@@ -90,9 +95,25 @@ export default function App() {
           {!showingStack && (
             <View style={styles.pane}>
               {selectedTab === 'chat' ? (
-                <ChatScreen />
+                <ChatScreen initialDraft={chatDraft} />
               ) : (
-                <PlaceholderScreen title="Camera" onBack={goHome} />
+                <ScannerScreen
+                  consent={scannerConsent}
+                  auto={scannerAuto}
+                  onAutoChange={setScannerAuto}
+                  onConsent={() => setScannerConsent(true)}
+                  onBack={goHome}
+                  onBrowseCatalog={() => {
+                    if (openScannerCatalog(catalogRef)) setSelectedTab('catalog');
+                  }}
+                  onSeeMore={(materialId) => {
+                    if (openScannerCatalog(catalogRef, materialId)) setSelectedTab('catalog');
+                  }}
+                  onAskChat={(draft) => {
+                    setChatDraft(draft);
+                    setSelectedTab('chat');
+                  }}
+                />
               )}
             </View>
           )}
