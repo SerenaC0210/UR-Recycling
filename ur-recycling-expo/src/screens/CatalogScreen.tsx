@@ -16,6 +16,16 @@ import { colors } from '../theme/colors';
 
 const RECENT_KEY = 'recentMaterialIDs';
 
+const SPECIAL_ITEM_IDS = ['ink-cartridges', 'batteries'];
+
+const regularMaterials = recyclingMaterials.filter(
+  (material) => !SPECIAL_ITEM_IDS.includes(material.id)
+);
+
+const specialMaterials = recyclingMaterials.filter(
+  (material) => SPECIAL_ITEM_IDS.includes(material.id)
+);
+
 type Props = NativeStackScreenProps<CatalogStackParamList, 'Catalog'>;
 
 export function CatalogScreen({ navigation }: Props) {
@@ -47,7 +57,26 @@ export function CatalogScreen({ navigation }: Props) {
       <Text style={styles.title}>All Materials</Text>
 
       <View style={styles.grid}>
-        {recyclingMaterials.map((material) => (
+        {regularMaterials.map((material) => (
+          <Pressable
+            key={material.id}
+            onPress={() => openMaterial(material)}
+            style={{ width: tile, gap: 8 }}
+          >
+            <MaterialImage
+              imageName={material.imageName}
+              iconName={material.iconName as any}
+              style={{ width: tile, height: tile }}
+            />
+            <Text style={styles.name}>{material.name}</Text>
+          </Pressable>
+        ))}
+      </View>
+
+      <Text style={styles.title}>Special Items</Text>
+      
+      <View style={styles.grid}>
+        {specialMaterials.map((material) => (
           <Pressable
             key={material.id}
             onPress={() => openMaterial(material)}
