@@ -21,11 +21,11 @@ Scan the QR code with Expo Go, or press `w` to open the app in your browser.
 
 ## Demo Images
 <p align="center">
-  <img width=500px height=1000px alt="catalog screen" src="https://github.com/SerenaC0210/UR-Recycling/blob/main/images/catalog-screen.png" /> 
-  <img width=500px height=1000px alt="material details screen" src="https://github.com/SerenaC0210/UR-Recycling/blob/main/images/material-details-screen.png" />
+  <img width=250px height=500px alt="catalog screen" src="https://github.com/SerenaC0210/UR-Recycling/blob/main/images/catalog-screen.png" /> 
+  <img width=250px height=500px alt="material details screen" src="https://github.com/SerenaC0210/UR-Recycling/blob/main/images/material-details-screen.png" />
 </p>
 
 <p align="center">
-  <img width=500px height=1000px alt="scanner screen" src="https://github.com/SerenaC0210/UR-Recycling/blob/main/images/scanner-screen.png" />
-  <img width=500px height=1000px alt="chatbot screen" src="https://github.com/SerenaC0210/UR-Recycling/blob/main/images/chatbot-screen.png" />
+  <img width=250px height=500px alt="scanner screen" src="https://github.com/SerenaC0210/UR-Recycling/blob/main/images/scanner-screen.png" />
+  <img width=250px height=500px alt="chatbot screen" src="https://github.com/SerenaC0210/UR-Recycling/blob/main/images/chatbot-screen.png" />
 </p>
