@@ -11,3 +11,14 @@ npm start
 ```
 
 Scan the QR code with Expo Go, or press `w` to open the app in your browser.
+
+## Mockups 
+<img alt="catalog mockup" src="https://github.com/SerenaC0210/UR-Recycling/blob/main/images/mockup-catalog.png" />
+<img alt="scanner mockup" src="https://github.com/SerenaC0210/UR-Recycling/blob/main/images/mockup-scanner.png" />
+<img alt="chatbot mockup" src="https://github.com/SerenaC0210/UR-Recycling/blob/main/images/mockup-chatbot.png" />
+
+## Demo Images
+<img alt="catalog screen" src="https://github.com/SerenaC0210/UR-Recycling/blob/main/images/catalog-screen.png" /> 
+<img alt="material details screen" src="https://github.com/SerenaC0210/UR-Recycling/blob/main/images/material-details-screen.png" />
+<img alt="scanner screen" src="https://github.com/SerenaC0210/UR-Recycling/blob/main/images/scanner-screen.png" />
+<img alt="chatbot screen" src="https://github.com/SerenaC0210/UR-Recycling/blob/main/images/chatbot-screen.png" />
