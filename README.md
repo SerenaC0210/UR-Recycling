@@ -18,7 +18,7 @@ Scan the QR code with Expo Go, or press `w` to open the app in your browser.
 <img alt="chatbot mockup" src="https://github.com/SerenaC0210/UR-Recycling/blob/main/images/mockup-chatbot.png" />
 
 ## Demo Images
-<img alt="catalog screen" src="https://github.com/SerenaC0210/UR-Recycling/blob/main/images/catalog-screen.png" /> 
-<img alt="material details screen" src="https://github.com/SerenaC0210/UR-Recycling/blob/main/images/material-details-screen.png" />
-<img alt="scanner screen" src="https://github.com/SerenaC0210/UR-Recycling/blob/main/images/scanner-screen.png" />
-<img alt="chatbot screen" src="https://github.com/SerenaC0210/UR-Recycling/blob/main/images/chatbot-screen.png" />
+<img width=500px height=800px alt="catalog screen" src="https://github.com/SerenaC0210/UR-Recycling/blob/main/images/catalog-screen.png" /> 
+<img width=500px height=800px alt="material details screen" src="https://github.com/SerenaC0210/UR-Recycling/blob/main/images/material-details-screen.png" />
+<img width=500px height=800px alt="scanner screen" src="https://github.com/SerenaC0210/UR-Recycling/blob/main/images/scanner-screen.png" />
+<img width=500px height=800px alt="chatbot screen" src="https://github.com/SerenaC0210/UR-Recycling/blob/main/images/chatbot-screen.png" />
