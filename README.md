@@ -1,4 +1,10 @@
 # UR-Recycling
+This project aims to reduce the effort required to find accurate disposal information while helping students understand the impact of their recycling decisions. This app is tailored for students at the University of Rochester as it follows campus-specific guidelines for recycling. 
+
+Reducing the uncertainty around disposal decisions can encourage more consistent recycling habits around campus. 
+
+## Technology Used 
+Developed using React Native, TypeScript, and Expo for testing. This app also uses Google Gemini and OpenAI's APIs. 
 
 ## Run the Expo app
 
